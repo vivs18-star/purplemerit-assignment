@@ -2,25 +2,32 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #18171d;
+  --surface-raised: #ffffff;
+  --surface-base: #f1f0ec;
+  --surface-sidebar: #f5f6f9;
+  --border-default: #e2e0e6;
+  --border-subtle: #f0eeeb;
+  --border-sidebar: #c0bebc;
+  --text-primary: #353241;
+  --text-secondary: #5f5f69;
+  --text-tertiary: #6c6c77;
+  --text-muted: #8a8a96;
+  --text-inverse: #ffffff;
+  --neutral-900: #18171d;
+  --brand-violet: #592eff;
+  --action-secondary: #fafaf8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-geist-sans), "Geist", "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), "Geist", "Inter", system-ui, sans-serif;
 }
