@@ -672,33 +672,37 @@ export function AuthFlow() {
                 </button>
 
                 <p className="text-[12px] text-[#6c6c77] text-center">
-                  Demo: <span className="font-medium text-[#353241]">aanya@example.com</span> (existing) or any new email (onboarding flow).
+                  {mode === "email" ? (
+                    <>
+                      Demo: <span className="font-medium text-[#353241]">aanya@example.com</span> (existing) or any new email (onboarding flow).
+                    </>
+                  ) : (
+                    <>
+                      Demo: <span className="font-medium text-[#353241]">+91 98765 43210</span> (existing) or any 10-digit number (OTP flow).
+                    </>
+                  )}
                 </p>
               </form>
 
-              {mode === "email" && (
-                <>
-                  <div className="h-px w-full bg-[#f0eeeb]" />
-                  <div className="px-8 sm:px-12 pt-8 pb-12 flex flex-col gap-3">
-                    <button
-                      type="button"
-                      onClick={() => handleSocialSignIn("Google")}
-                      className="w-full h-[44px] bg-[#fafaf8] border border-[#e2e0e6] rounded-[12px] flex items-center justify-center gap-2.5 text-[16px] font-semibold text-[#353241] hover:bg-[#f1f0ec] transition cursor-pointer"
-                    >
-                      <img src="/assets/icon-google.svg" alt="" className="size-5" />
-                      <span>Sign in with Google</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleSocialSignIn("Apple")}
-                      className="w-full h-[44px] bg-[#fafaf8] border border-[#e2e0e6] rounded-[12px] flex items-center justify-center gap-2.5 text-[16px] font-semibold text-[#353241] hover:bg-[#f1f0ec] transition cursor-pointer"
-                    >
-                      <img src="/assets/icon-apple.svg" alt="" className="size-5" />
-                      <span>Sign in with Apple</span>
-                    </button>
-                  </div>
-                </>
-              )}
+              <div className="h-px w-full bg-[#f0eeeb]" />
+              <div className="px-8 sm:px-12 pt-8 pb-12 flex flex-col gap-3">
+                <button
+                  type="button"
+                  onClick={() => handleSocialSignIn("Google")}
+                  className="w-full h-[44px] bg-[#fafaf8] border border-[#e2e0e6] rounded-[12px] flex items-center justify-center gap-2.5 text-[16px] font-semibold text-[#353241] hover:bg-[#f1f0ec] transition cursor-pointer"
+                >
+                  <img src="/assets/icon-google.svg" alt="" className="size-5" />
+                  <span>Sign in with Google</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSocialSignIn("Apple")}
+                  className="w-full h-[44px] bg-[#fafaf8] border border-[#e2e0e6] rounded-[12px] flex items-center justify-center gap-2.5 text-[16px] font-semibold text-[#353241] hover:bg-[#f1f0ec] transition cursor-pointer"
+                >
+                  <img src="/assets/icon-apple.svg" alt="" className="size-5" />
+                  <span>Sign in with Apple</span>
+                </button>
+              </div>
             </>
           )}
 
