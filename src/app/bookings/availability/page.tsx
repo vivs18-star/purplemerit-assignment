@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Sidebar } from "@/components/Sidebar";
 import { DayAvailability, UnavailableRange, useAppState } from "@/lib/app-state";
@@ -45,6 +45,19 @@ export default function AvailabilityPage() {
 
   // Unsaved changes modal (C41)
   const [pendingNavHref, setPendingNavHref] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (pendingNavHref) {
+        setPendingNavHref(null);
+      } else if (showUnavailModal) {
+        setShowUnavailModal(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [pendingNavHref, showUnavailModal]);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -684,8 +697,14 @@ export default function AvailabilityPage() {
 
       {/* C27 — Add unavailable days Modal */}
       {showUnavailModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 backdrop-blur-[1px] p-4">
-          <div className="w-full max-w-[560px] bg-white border border-[#e2e0e6] rounded-[18px] shadow-2xl p-7 flex flex-col gap-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 backdrop-blur-[1px] p-4"
+          onClick={() => setShowUnavailModal(false)}
+        >
+          <div
+            className="w-full max-w-[560px] max-h-[90vh] overflow-y-auto bg-white border border-[#e2e0e6] rounded-[18px] shadow-2xl p-7 flex flex-col gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between">
               <h2 className="text-[18px] font-semibold text-[#18171d]">
                 Add unavailable days
@@ -693,7 +712,8 @@ export default function AvailabilityPage() {
               <button
                 type="button"
                 onClick={() => setShowUnavailModal(false)}
-                className="text-[#5f5f69] hover:text-[#18171d] cursor-pointer"
+                aria-label="Close"
+                className="size-8 rounded-full flex items-center justify-center text-[#5f5f69] hover:text-[#18171d] hover:bg-[#f5f6f9] cursor-pointer shrink-0"
               >
                 ✕
               </button>
@@ -815,15 +835,38 @@ export default function AvailabilityPage() {
 
       {/* C41 — Unsaved changes Modal */}
       {pendingNavHref && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 backdrop-blur-[1px] p-4">
-          <div className="w-full max-w-[420px] bg-white border border-[#e2e0e6] rounded-[18px] shadow-2xl p-6 flex flex-col gap-4">
-            <h2 className="text-[18px] font-semibold text-[#18171d]">
-              Unsaved changes
-            </h2>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 backdrop-blur-[1px] p-4"
+          onClick={() => setPendingNavHref(null)}
+        >
+          <div
+            className="w-full max-w-[420px] bg-white border border-[#e2e0e6] rounded-[18px] shadow-2xl p-6 flex flex-col gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-[18px] font-semibold text-[#18171d]">
+                Unsaved changes
+              </h2>
+              <button
+                type="button"
+                onClick={() => setPendingNavHref(null)}
+                aria-label="Close"
+                className="size-8 rounded-full flex items-center justify-center text-[#5f5f69] hover:text-[#18171d] hover:bg-[#f5f6f9] cursor-pointer shrink-0"
+              >
+                ✕
+              </button>
+            </div>
             <p className="text-[14px] text-[#5f5f69]">
               You have unsaved availability changes. Save before leaving?
             </p>
             <div className="flex items-center justify-end gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setPendingNavHref(null)}
+                className="bg-white border border-[#e2e0e6] px-4 py-2.5 rounded-[10px] text-[14px] font-semibold text-[#18171d] hover:bg-[#fafaf8] cursor-pointer"
+              >
+                Cancel
+              </button>
               <button
                 type="button"
                 onClick={() => {

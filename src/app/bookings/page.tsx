@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Sidebar } from "@/components/Sidebar";
 import { AudienceTab, CallRequest, UpcomingCall, useAppState } from "@/lib/app-state";
@@ -38,6 +38,21 @@ export default function BookingsPage() {
       setToast((curr) => (curr === msg ? null : curr));
     }, 4000);
   };
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (decliningRequest) {
+        setDecliningRequest(null);
+      } else if (selectedRequest) {
+        setSelectedRequest(null);
+      } else if (moreMenuId) {
+        setMoreMenuId(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [decliningRequest, selectedRequest, moreMenuId]);
 
   const filteredRequests = state.requests.filter((r) => r.audience === audience);
   const filteredUpcoming = state.upcoming.filter((u) => u.audience === audience);
@@ -633,8 +648,14 @@ export default function BookingsPage() {
 
       {/* C23 — Side Panel: View details */}
       {selectedRequest && (
-        <div className="fixed inset-0 z-40 flex justify-end bg-black/25 backdrop-blur-[1px]">
-          <div className="w-full max-w-[440px] bg-white h-full shadow-2xl border-l border-[#e2e0e6] p-7 flex flex-col gap-5 overflow-y-auto">
+        <div
+          className="fixed inset-0 z-40 flex justify-end bg-black/25 backdrop-blur-[1px]"
+          onClick={() => setSelectedRequest(null)}
+        >
+          <div
+            className="w-full max-w-[440px] bg-white h-full shadow-2xl border-l border-[#e2e0e6] p-7 flex flex-col gap-5 overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-start gap-3">
               <div className="size-10 rounded-full bg-[#f5f6f9] text-[#353241] text-[14px] font-semibold flex items-center justify-center shrink-0">
                 {selectedRequest.initials}
@@ -658,7 +679,7 @@ export default function BookingsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedRequest(null)}
-                className="text-[#5f5f69] hover:text-[#18171d] text-[16px] cursor-pointer"
+                className="size-8 rounded-full flex items-center justify-center text-[#5f5f69] hover:text-[#18171d] hover:bg-[#f5f6f9] text-[16px] cursor-pointer shrink-0"
                 aria-label="Close"
               >
                 ✕
@@ -747,8 +768,14 @@ export default function BookingsPage() {
 
       {/* C36 — Decline Modal */}
       {decliningRequest && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 backdrop-blur-[1px] p-4">
-          <div className="w-full max-w-[520px] bg-white border border-[#e2e0e6] rounded-[18px] shadow-2xl p-6 flex flex-col gap-5">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 backdrop-blur-[1px] p-4"
+          onClick={() => setDecliningRequest(null)}
+        >
+          <div
+            className="w-full max-w-[520px] max-h-[90vh] overflow-y-auto bg-white border border-[#e2e0e6] rounded-[18px] shadow-2xl p-6 flex flex-col gap-5"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 className="text-[18px] font-semibold text-[#18171d]">
@@ -762,7 +789,8 @@ export default function BookingsPage() {
               <button
                 type="button"
                 onClick={() => setDecliningRequest(null)}
-                className="text-[#5f5f69] hover:text-[#18171d] cursor-pointer"
+                aria-label="Close"
+                className="size-8 rounded-full flex items-center justify-center text-[#5f5f69] hover:text-[#18171d] hover:bg-[#f5f6f9] cursor-pointer shrink-0"
               >
                 ✕
               </button>
