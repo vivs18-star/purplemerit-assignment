@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 
 export type AudienceTab = "fans" | "brands";
 
@@ -266,21 +266,27 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-const STORAGE_KEY = "purplemerit_creators_app_v1";
+const STORAGE_KEY = "purplemerit_creators_app_v2";
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<AppState>(() => {
-    if (typeof window === "undefined") return DEFAULT_STATE;
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) return JSON.parse(saved) as AppState;
-    } catch {
-      // ignore storage errors
-    }
-    return DEFAULT_STATE;
-  });
+  const [state, setState] = useState<AppState>(DEFAULT_STATE);
+  const hydratedRef = useRef(false);
 
   useEffect(() => {
+    const id = window.setTimeout(() => {
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved) setState(JSON.parse(saved) as AppState);
+      } catch {
+        // ignore storage errors
+      }
+      hydratedRef.current = true;
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  useEffect(() => {
+    if (!hydratedRef.current) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
