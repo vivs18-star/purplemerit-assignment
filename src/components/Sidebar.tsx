@@ -17,8 +17,8 @@ export function Sidebar({ onBeforeNavigate }: SidebarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const initials =
-    `${state.profile.firstName?.[0] || "A"}${state.profile.lastName?.[0] || "K"}`.toUpperCase();
-  const fullName = `${state.profile.firstName || "Aanya"} ${state.profile.lastName || "Kapoor"}`.trim();
+    `${state.profile.firstName?.[0] || "E"}${state.profile.lastName?.[0] || "V"}`.toUpperCase();
+  const fullName = `${state.profile.firstName || "Elena"} ${state.profile.lastName || "Vance"}`.trim();
 
   const handleNav = (e: React.MouseEvent, href: string) => {
     if (onBeforeNavigate && !onBeforeNavigate(href)) {
@@ -80,7 +80,7 @@ export function Sidebar({ onBeforeNavigate }: SidebarProps) {
             {initials}
           </div>
           <span className="text-[13px] font-medium text-[#353241] truncate flex-1">
-            creators.app/{state.profile.username || "aanya"}
+            creators.app/{state.profile.username || "elena"}
           </span>
           <svg
             className="size-4 text-[#5f5f69] shrink-0"
@@ -281,7 +281,7 @@ export function Sidebar({ onBeforeNavigate }: SidebarProps) {
               {fullName}
             </p>
             <p className="text-[11px] text-[#6c6c77] truncate">
-              {state.profile.email || "aanya@example.com"}
+              {state.profile.email || "elena@example.com"}
             </p>
           </div>
           <svg

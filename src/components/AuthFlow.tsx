@@ -14,8 +14,8 @@ type AuthStep =
   | "profile"
   | "website";
 
-const EXISTING_EMAILS = new Set(["aanya@example.com"]);
-const EXISTING_PHONES = new Set(["+91 98765 43210", "9876543210", "+919876543210"]);
+const EXISTING_EMAILS = new Set(["elena@example.com"]);
+const EXISTING_PHONES = new Set(["+1 (415) 555-0192", "4155550192", "+14155550192"]);
 const TAKEN_USERNAMES = new Set(["admin", "creators", "taken"]);
 
 export function AuthFlow() {
@@ -87,7 +87,7 @@ export function AuthFlow() {
   };
 
   const handleSocialSignIn = (provider: "Google" | "Apple") => {
-    const demoEmail = provider === "Google" ? "aanya@example.com" : "creator@icloud.com";
+    const demoEmail = provider === "Google" ? "elena@example.com" : "creator@icloud.com";
     const isExisting = EXISTING_EMAILS.has(demoEmail);
     updateProfile({
       email: demoEmail,
@@ -112,9 +112,9 @@ export function AuthFlow() {
     }
     updateProfile({
       email,
-      firstName: "Aanya",
-      lastName: "Kapoor",
-      username: "aanya",
+      firstName: "Elena",
+      lastName: "Vance",
+      username: "elena",
       avatarUrl: "/assets/avatar-aanya.png",
       isExistingAccount: true,
       isLoggedIn: true,
@@ -256,7 +256,7 @@ export function AuthFlow() {
   if (step === "website") {
     const displayName =
       `${firstName || state.profile.firstName} ${lastName || state.profile.lastName}`.trim();
-    const displayHandle = username || state.profile.username || "aanya";
+    const displayHandle = username || state.profile.username || "elena";
     const isDark = siteTheme === "dark";
     const isWarm = siteTheme === "warm";
 
@@ -648,7 +648,7 @@ export function AuthFlow() {
                       setError(null);
                     }}
                     placeholder={
-                      mode === "email" ? "you@email.com" : "+91 00000 00000"
+                      mode === "email" ? "you@email.com" : "+1 (415) 000-0000"
                     }
                     className={`w-full h-[56px] px-4 rounded-[8px] border text-[16px] text-[#353241] placeholder:text-[#6c6c77] focus:outline-none ${
                       error
@@ -674,11 +674,11 @@ export function AuthFlow() {
                 <p className="text-[12px] text-[#6c6c77] text-center">
                   {mode === "email" ? (
                     <>
-                      Demo: <span className="font-medium text-[#353241]">aanya@example.com</span> (existing) or any new email (onboarding flow).
+                      Demo: <span className="font-medium text-[#353241]">elena@example.com</span> (existing) or any new email (onboarding flow).
                     </>
                   ) : (
                     <>
-                      Demo: <span className="font-medium text-[#353241]">+91 98765 43210</span> (existing) or any 10-digit number (OTP flow).
+                      Demo: <span className="font-medium text-[#353241]">+1 (415) 555-0192</span> (existing) or any 10-digit number (OTP flow).
                     </>
                   )}
                 </p>

@@ -139,7 +139,7 @@ export default function BookingsPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-[13px] font-semibold text-[#18171d] truncate">
-                        Priya Sharma
+                        Chloe Bennett
                       </p>
                       <p className="text-[11px] text-[#5f5f69]">
                         Video · 30 min · Thu 4:00 PM
@@ -320,7 +320,7 @@ export default function BookingsPage() {
                         Past calls (2 completed)
                       </p>
                       <p className="text-[13px] text-[#5f5f69] mt-0.5">
-                        Siddharth Nair · Oct 1 · Voice 15 min · ₹800 · Completed
+                        Noah Brooks · Oct 1 · Voice 15 min · ₹800 · Completed
                       </p>
                     </div>
                     <span className="text-[12px] font-medium text-[#339933] bg-[#c6ede5] px-2.5 py-1 rounded-full">
@@ -630,7 +630,7 @@ export default function BookingsPage() {
                 <div className="border border-[#e2e0e6] rounded-[12px] px-4 py-3 flex items-center gap-3 bg-white">
                   <span className="text-[16px]">✨</span>
                   <p className="text-[13px] font-medium text-[#18171d] flex-1 leading-snug">
-                    Your AI agent spoke with 2 brands — Zomato and Lenskart
+                    Your AI agent spoke with 2 brands — HelloFresh and Warby Parker
                   </p>
                   <button
                     type="button"

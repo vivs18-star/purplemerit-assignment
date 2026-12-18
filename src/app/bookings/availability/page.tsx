@@ -41,7 +41,7 @@ export default function AvailabilityPage() {
   const [showUnavailModal, setShowUnavailModal] = useState(false);
   const [rangeStart, setRangeStart] = useState<number>(20);
   const [rangeEnd, setRangeEnd] = useState<number>(22);
-  const [unavailNote, setUnavailNote] = useState("Goa shoot");
+  const [unavailNote, setUnavailNote] = useState("Lisbon shoot");
 
   // Unsaved changes modal (C41)
   const [pendingNavHref, setPendingNavHref] = useState<string | null>(null);
@@ -670,14 +670,14 @@ export default function AvailabilityPage() {
             Your booking page
           </p>
           <p className="text-[13px] font-semibold text-[#18171d]">
-            creator.link/{state.profile.username || "aanya"}
+            creator.link/{state.profile.username || "elena"}
           </p>
         </div>
         <button
           type="button"
           onClick={() => {
             navigator.clipboard?.writeText(
-              `https://creator.link/${state.profile.username || "aanya"}`
+              `https://creator.link/${state.profile.username || "elena"}`
             );
             showToast("Booking link copied");
           }}
@@ -803,10 +803,10 @@ export default function AvailabilityPage() {
                 ⚠ 2 booked calls fall on these days
               </p>
               <p className="text-[12px] text-[#5f5f69]">
-                <strong className="text-[#18171d]">Ananya Rao</strong> · Wed, Oct 21 · 6:00 PM · Voice
+                <strong className="text-[#18171d]">Maya Lin</strong> · Wed, Oct 21 · 6:00 PM · Voice
               </p>
               <p className="text-[12px] text-[#5f5f69]">
-                <strong className="text-[#18171d]">Mamaearth</strong> · Thu, Oct 22 · 2:00 PM · Video
+                <strong className="text-[#18171d]">Glossier</strong> · Thu, Oct 22 · 2:00 PM · Video
               </p>
               <p className="text-[12px] leading-[18px] text-[#b06810]">
                 These calls stay booked. If you can&apos;t make one, cancel it from Upcoming — they&apos;ll get your booking link to pick another time.
